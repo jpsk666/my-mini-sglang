@@ -1,22 +1,29 @@
+"""流式 detokenize：把逐 token 的输出增量解码成文本。
+
+难点：一个 UTF-8 字符可能由多个 token 组成，必须避免把半个字符
+提前发给前端。策略是对比“已解码前缀”和“当前解码结果”，只发送新增部分，
+并在字符不完整（以 ``�`` 结尾）时退化为按可打印边界截断。
+
+部分逻辑借鉴自 sglang / transformers 的 streamer。
+"""
+
 from dataclasses import dataclass
 from typing import Dict, List
 
 from minisgl.message import DetokenizeMsg
 from transformers import PreTrainedTokenizerBase
 
-# Borrowed from sglang
+# 借用自 sglang
 
 
 def _is_chinese_char(cp: int):
-    """Checks whether CP is the codepoint of a CJK character."""
-    # This defines a "chinese character" as anything in the CJK Unicode block:
+    """判断码点是否属于 CJK 统一表意文字区。"""
+    # CJK 区定义见：
     #   https://en.wikipedia.org/wiki/CJK_Unified_Ideographs_(Unicode_block)
     #
-    # Note that the CJK Unicode block is NOT all Japanese and Korean characters,
-    # despite its name. The modern Korean Hangul alphabet is a different block,
-    # as is Japanese Hiragana and Katakana. Those alphabets are used to write
-    # space-separated words, so they are not treated specially and handled
-    # like the all of the other languages.
+    # 注意：CJK 区并不包含所有日文/韩文字符。
+    # 现代韩文 Hangul、日文假名属于其它 Unicode 区，
+    # 它们以空格分词，因此按普通语言处理，不做特殊判断。
     if (
         (cp >= 0x4E00 and cp <= 0x9FFF)
         or (cp >= 0x3400 and cp <= 0x4DBF)  #
@@ -33,34 +40,44 @@ def _is_chinese_char(cp: int):
 
 
 def find_printable_text(text: str):
-    """Returns the longest printable substring of text that contains only entire words."""
-    # Borrowed from https://github.com/huggingface/transformers/blob/061580c82c2db1de9139528243e105953793f7a2/src/transformers/generation/streamers.py#L99
+    """返回 text 中最长的、以完整单词结尾的可打印前缀。
 
-    # After the symbol for a new line, we flush the cache.
+    规则：
+    - 以换行结尾：整段都可打印；
+    - 最后一个字符是 CJK：直接输出；
+    - 倒数第二个是 CJK：输出到倒数第二个；
+    - 其它情况：输出到最后一个空格（避免输出半个英文单词）。
+    """
+    # 借用自 transformers 的 streamer 实现
+
+    # 换行之后把缓存全部刷出
     if text.endswith("\n"):
         return text
-    # If the last token is a CJK character, we print the characters.
+    # 最后一个 token 是 CJK 字符：直接输出
     elif len(text) > 0 and _is_chinese_char(ord(text[-1])):
         return text
-    # Otherwise if the penultimate token is a CJK character, we print the characters except for the last one.
+    # 倒数第二个是 CJK：输出到倒数第二个
     elif len(text) > 1 and _is_chinese_char(ord(text[-2])):
         return text[:-1]
-    # Otherwise, prints until the last space char (simple heuristic to avoid printing incomplete words,
-    # which may change with the subsequent token -- there are probably smarter ways to do this!)
+    # 否则输出到最后一个空格（简单启发式，避免输出不完整单词）
     else:
         return text[: text.rfind(" ") + 1]
 
 
 @dataclass
 class DecodeStatus:
+    """单个请求的增量解码状态。"""
+
     decoded_ids: List[int]
     decoded_str: str
-    read_offset: int  # length of read ids
-    surr_offset: int  # length of surr ids
-    sent_offset: int  # length of sent out string
+    read_offset: int  # 已读取的 token 数
+    surr_offset: int  # 已参与“上下文对比”的 token 数
+    sent_offset: int  # 已发送的字符串长度
 
 
 class DetokenizeManager:
+    """维护所有流式请求的解码状态。"""
+
     def __init__(self, tokenizer: PreTrainedTokenizerBase) -> None:
         # uid -> DecodeStatus
         self.decode_map: Dict[int, DecodeStatus] = {}
@@ -68,6 +85,10 @@ class DetokenizeManager:
         self.eos_token_id = self.tokenizer.eos_token_id
 
     def detokenize(self, msgs: List[DetokenizeMsg]) -> List[str]:
+        """批量解码新 token，返回每个请求本次新增的文本。
+
+        返回示例：["你好", "", " world"]
+        """
         read_ids: List[List[int]] = []
         surr_ids: List[List[int]] = []
         for msg in msgs:
@@ -80,8 +101,10 @@ class DetokenizeManager:
                     sent_offset=0,
                 )
             s = self.decode_map[msg.uid]
+            # EOS 不写入输出
             if not (msg.finished and msg.next_token == self.eos_token_id):
                 s.decoded_ids.append(msg.next_token)
+            # 本次需要解码的全部 token，以及上一轮的“上下文 token”
             read_ids.append(s.decoded_ids[s.surr_offset :])
             surr_ids.append(s.decoded_ids[s.surr_offset : s.read_offset])
 
@@ -91,17 +114,20 @@ class DetokenizeManager:
         incremental_strs: List[str] = []
         for msg, read_str, surr_str in zip(msgs, read_texts, surr_texts, strict=True):
             s = self.decode_map[msg.uid]
+            # 去掉上一轮已解码的上下文，得到新增文本
             new_text = read_str[len(surr_str) :]
-            # Streaming chunk: update the decode status
+            # 流式块完整：更新解码状态
             if len(new_text) > 0 and not new_text.endswith("�"):
                 output_str = s.decoded_str + new_text
                 s.decoded_str = output_str
                 s.surr_offset = s.read_offset
                 s.read_offset = len(s.decoded_ids)
             else:
+                # 字符不完整：只发送到可打印边界
                 new_text = find_printable_text(new_text)
                 output_str = s.decoded_str + new_text
 
+            # 只返回尚未发送过的部分
             incremental_output = output_str[s.sent_offset :]
             s.sent_offset = len(output_str)
             incremental_strs.append(incremental_output)

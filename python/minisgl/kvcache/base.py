@@ -1,3 +1,11 @@
+"""KV cache 与前缀缓存的抽象接口。
+
+两层抽象：
+
+- BaseKVCachePool : 物理 KV 存储（paged 张量）；
+- BasePrefixCache : 逻辑前缀匹配（radix / naive），负责分配与回收 cache 下标。
+"""
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -8,9 +16,11 @@ import torch
 
 
 class BaseKVCachePool(ABC):
-    """
-    Base class for key-value caches.
-    This class defines the interface for key-value caches used.
+    """物理 KV cache 的接口。
+
+    约定：
+        k_cache(layer_id) / v_cache(layer_id)
+        形状 [num_pages, page_size, num_kv_heads, head_dim]
     """
 
     @abstractmethod
@@ -22,7 +32,8 @@ class BaseKVCachePool(ABC):
     @abstractmethod
     def store_kv(
         self, k: torch.Tensor, v: torch.Tensor, out_loc: torch.Tensor, layer_id: int
-    ) -> None: ...
+    ) -> None:
+        """把当前 batch 的 K/V 写到 out_loc 指定的 cache 位置。"""
 
     @property
     @abstractmethod
@@ -39,13 +50,22 @@ class BaseKVCachePool(ABC):
 
 @dataclass(frozen=True)
 class BaseCacheHandle(ABC):
+    """前缀匹配后返回的句柄，记录命中长度并提供具体 cache 下标。"""
+
     cached_len: int
 
     @abstractmethod
-    def get_matched_indices(self) -> torch.Tensor: ...
+    def get_matched_indices(self) -> torch.Tensor:
+        """返回命中前缀在物理 cache 中的下标，形状 [cached_len]。"""
 
 
 class SizeInfo(NamedTuple):
+    """cache 空间统计。
+
+    evictable_size: 可被回收的 token 数
+    protected_size: 被 lock 保护、不可回收的 token 数
+    """
+
     evictable_size: int
     protected_size: int
 
@@ -55,81 +75,82 @@ class SizeInfo(NamedTuple):
 
 
 class InsertResult(NamedTuple):
-    cached_len: int  # length already in cache before insertion (should be freed)
-    handle: BaseCacheHandle  # cache handle for the inserted prefix
+    """插入前缀的结果。
+
+    cached_len: 插入前已经命中的长度（这段可以释放）
+    handle    : 插入后覆盖完整前缀的句柄
+    """
+
+    cached_len: int  # 插入前已在 cache 中的长度（应被释放）
+    handle: BaseCacheHandle  # 插入后前缀对应的 cache 句柄
 
 
 class MatchResult(NamedTuple):
+    """前缀匹配结果。"""
+
     cuda_handle: BaseCacheHandle
-    # TODO: support HiCache
+    # TODO: 支持 HiCache
 
 
 class BasePrefixCache(ABC):
+    """逻辑前缀缓存的接口。"""
+
     @abstractmethod
     def lock_handle(self, handle: BaseCacheHandle, unlock: bool = False) -> None:
-        """
-        Lock or unlock a cache handle.
-        This operation will not modify the cache, but change the size info only.
-        When a handle is locked, it cannot be evicted.
-        Handles must be locked before the previously-returned tensor of `match_prefix` is used.
-        Otherwise it may be evicted by calling evict.
+        """加锁/解锁一个 handle。
+
+        加锁只改变可回收计数，不修改 cache 内容。
+        使用 match_prefix 返回的 tensor 前必须先加锁，否则可能被 evict。
 
         Args:
-            handle (BaseCacheHandle): The cache handle to lock or unlock.
-            unlock (bool): Whether to unlock the handle. Defaults to False.
+            handle: 要加锁/解锁的句柄
+            unlock: True 表示解锁
         """
 
     @abstractmethod
     def match_prefix(self, input_ids: torch.Tensor) -> MatchResult:
-        """
-        Match prefix and return the indices of the matched prefix in the cache.
-        This operation will not modify the cache.
-        The returned indices is only safe to use when the handle is locked.
+        """匹配输入中最长的前缀。
+
+        不修改 cache。返回的下标只有在 handle 加锁后才安全。
 
         Args:
-            input_ids (torch.Tensor): The input ids to match. Shape: (seq_len,)
+            input_ids: [seq_len]
         Returns:
-            MatchResult: The match result containing the cache handles.
+            MatchResult（含 cached_len 与 cache 句柄）
         """
 
     @abstractmethod
     def insert_prefix(self, input_ids: torch.Tensor, indices: torch.Tensor) -> InsertResult:
-        """
-        Insert a new prefix into the cache.
-        This operation will modify the cache.
-        Args:
-            input_ids (torch.Tensor): The input ids to insert. Shape: (seq_len,)
-            indices (torch.Tensor): The indices to store the new prefix. Shape: (seq_len,)
+        """把新前缀写入 cache（会修改 cache）。
 
+        Args:
+            input_ids: [seq_len] 前缀 token
+            indices:    [seq_len] 对应的物理 cache 下标
         Returns:
-            InsertResult: The result of the insertion.
+            InsertResult
         """
 
     @abstractmethod
     def evict(self, size: int) -> torch.Tensor:
-        """
-        Evict some prefixes from the cache to free up space.
-        This operation will modify the cache.
-        Note that evict 0 is always safe and does nothing.
-        Note that the actual evict size may be larger than the requested size.
-        Args:
-            size (int): The size to evict.
+        """回收至少 size 个 token 的空间。
+
+        evict(0) 永远安全且不做任何事。实际回收量可能大于请求量。
 
         Returns:
-            torch.Tensor: The indices evicted. Shape: (evict_size,)
+            [evict_size] 被回收的 cache 下标
         Raises:
-            RuntimeError: If the requested size is larger than the evictable size.
+            RuntimeError: 请求量超过可回收空间
         """
 
     @abstractmethod
     def reset(self) -> None:
-        """Reset the cache manager and the underlying cache."""
+        """清空缓存管理器及其底层 cache。"""
 
     @property
     @abstractmethod
     def size_info(self) -> SizeInfo:
-        """Get the size information of the cache."""
+        """返回当前 cache 的空间统计。"""
 
     @abstractmethod
     def check_integrity(self) -> None:
-        """Check the integrity of the cache. Raise an error if the cache is corrupted."""
+        """检查缓存结构完整性，损坏时抛错。"""

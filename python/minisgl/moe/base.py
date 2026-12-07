@@ -1,3 +1,9 @@
+"""MoE 后端的抽象接口。
+
+后端接收专家权重和路由 logits，完成 top-k 选择、token 分派、
+专家 MLP 计算与加权汇总，返回与输入同形状的张量。
+"""
+
 from abc import ABC, abstractmethod
 
 import torch

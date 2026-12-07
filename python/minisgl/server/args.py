@@ -1,3 +1,9 @@
+"""命令行参数定义与解析。
+
+把 CLI 参数落成不可变的 ServerArgs（继承 SchedulerConfig），
+并在解析阶段处理 dtype、TP 信息、ModelScope 下载等副作用。
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -13,21 +19,28 @@ from minisgl.utils import init_logger
 
 @dataclass(frozen=True)
 class ServerArgs(SchedulerConfig):
+    """服务端配置（在调度器配置之上增加 HTTP / 进程相关字段）。"""
+
     server_host: str = "127.0.0.1"
     server_port: int = 1919
+    # 额外的 tokenizer 进程数；0 表示与 detokenizer 共用
     num_tokenizer: int = 0
+    # 为 True 时关闭 INFO 日志（shell 模式使用）
     silent_output: bool = False
 
     @property
     def share_tokenizer(self) -> bool:
+        """是否让 tokenizer 与 detokenizer 共用同一个进程。"""
         return self.num_tokenizer == 0
 
     @property
     def zmq_frontend_addr(self) -> str:
+        # tokenizer -> 前端 的回复队列
         return "ipc:///tmp/minisgl_3" + self._unique_suffix
 
     @property
     def zmq_tokenizer_addr(self) -> str:
+        # 前端 -> tokenizer 的请求队列；共用进程时直接复用 detokenizer 地址
         if self.share_tokenizer:
             return self.zmq_detokenizer_addr
         result = "ipc:///tmp/minisgl_4" + self._unique_suffix
@@ -36,6 +49,7 @@ class ServerArgs(SchedulerConfig):
 
     @property
     def tokenizer_create_addr(self) -> bool:
+        # 共用进程时由 detokenizer 负责创建队列
         return self.share_tokenizer
 
     @property
@@ -48,18 +62,18 @@ class ServerArgs(SchedulerConfig):
 
     @property
     def distributed_addr(self) -> str:
+        # 用 HTTP 端口 +1 作为 TP rendezvous 端口
         return f"tcp://127.0.0.1:{self.server_port + 1}"
 
 
 def parse_args(args: List[str], run_shell: bool = False) -> Tuple[ServerArgs, bool]:
-    """
-    Parse command line arguments and return an EngineConfig.
+    """解析命令行参数并返回 (ServerArgs, 是否进入 shell 模式)。
 
     Args:
-        args: Command line arguments (e.g., sys.argv[1:])
+        args: 命令行参数（通常是 sys.argv[1:]）
 
     Returns:
-        EngineConfig instance with parsed arguments
+        解析完成的 ServerArgs 与 run_shell 标志
     """
     from minisgl.attention import validate_attn_backend
     from minisgl.kvcache import SUPPORTED_CACHE_MANAGER
@@ -223,19 +237,22 @@ def parse_args(args: List[str], run_shell: bool = False) -> Tuple[ServerArgs, bo
         help="Run the server in shell mode.",
     )
 
-    # Parse arguments
+    # 解析参数
     kwargs = parser.parse_args(args).__dict__.copy()
 
-    # resolve some arguments
+    # 处理几个需要联动的参数
     run_shell |= kwargs.pop("shell_mode")
     if run_shell:
+        # shell 模式只需要单请求能力
         kwargs["cuda_graph_max_bs"] = 1
         kwargs["max_running_req"] = 1
         kwargs["silent_output"] = True
 
+    # 展开 ~ 路径
     if kwargs["model_path"].startswith("~"):
         kwargs["model_path"] = os.path.expanduser(kwargs["model_path"])
 
+    # ModelScope 源：非本地目录则先下载
     if kwargs["model_source"] == "modelscope":
         model_path = kwargs["model_path"]
         if not os.path.isdir(model_path):
@@ -243,11 +260,13 @@ def parse_args(args: List[str], run_shell: bool = False) -> Tuple[ServerArgs, bo
 
             ignore_patterns = []
             if kwargs["use_dummy_weight"]:
+                # dummy 模式不需要真实权重文件
                 ignore_patterns = ["*.bin", "*.safetensors", "*.pt", "*.ckpt"]
             model_path = snapshot_download(model_path, ignore_patterns=ignore_patterns)
             kwargs["model_path"] = model_path
     del kwargs["model_source"]
 
+    # dtype=auto 时从 HF config 读取
     if (dtype_str := kwargs["dtype"]) == "auto":
         from minisgl.utils import cached_load_hf_config
 
@@ -259,6 +278,7 @@ def parse_args(args: List[str], run_shell: bool = False) -> Tuple[ServerArgs, bo
         "float32": torch.float32,
     }
     kwargs["dtype"] = DTYPE_MAP[dtype_str] if isinstance(dtype_str, str) else dtype_str
+    # 命令行给的是 world size，rank 由各子进程启动时替换
     kwargs["tp_info"] = DistributedInfo(0, kwargs["tensor_parallel_size"])
     del kwargs["tensor_parallel_size"]
 
