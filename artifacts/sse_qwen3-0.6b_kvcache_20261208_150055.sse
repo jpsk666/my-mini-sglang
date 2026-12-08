@@ -1,0 +1,258 @@
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"role": "assistant", "content": "<think>"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\n"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u55ef"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7528\u6237"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u95ee"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7684\u662f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u201c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4ec0\u4e48\u662f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": " KV"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": " Cache"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff1f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u201d\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6211"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u9700\u8981"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5148"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u56de\u5fc6"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4e00\u4e0b"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5173\u4e8e"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f13"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7684\u57fa\u672c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6982\u5ff5"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u3002"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "KV"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f13"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u901a\u5e38"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6307\u7684\u662f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "Key"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "-"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "Value"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f13"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4e5f\u5c31\u662f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u952e"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u503c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5bf9"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7684"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f13"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u3002"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f13"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7684\u4f5c\u7528"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u662f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u63d0\u9ad8"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5185\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6548\u7387"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u51cf\u5c11"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5e38\u89c1"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6570\u636e"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u8bbf\u95ee"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4e8b\u4ef6"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5e76"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u964d\u4f4e"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58\u50a8"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5f00"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u9500"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u3002\n\n"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u9996\u5148"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6211"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5e94\u8be5"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u89e3\u91ca"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "KV"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f13"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7684\u57fa\u672c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u539f\u7406"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6bd4\u5982"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b83"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7684\u5de5\u4f5c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u539f\u7406"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u3001"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58\u50a8"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u65b9\u5f0f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u3001"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4ee5\u53ca"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b83"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5728"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "Web"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u548c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5927\u6570\u636e"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7cfb\u7edf\u7684"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5e94\u7528"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u3002"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7136\u540e"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6211"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u9700\u8981"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u8003\u8651"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7528\u6237"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u53ef\u80fd"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7684"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u80cc\u666f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4ed6\u4eec"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u53ef\u80fd"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5bf9"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u8ba1\u7b97\u673a"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f51\u7edc"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6216\u8005"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5927\u6570\u636e"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u611f\u5174\u8da3"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u6240\u4ee5"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5f97"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u533a\u5206"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4e0d\u540c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u573a\u666f"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4e0b\u7684"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5e94\u7528"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u3002\n\n"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u53e6\u5916"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7528\u6237"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u53ef\u80fd"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u60f3\u77e5\u9053"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u4e3a\u4ec0\u4e48"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u9700\u8981"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u7f13"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\u5b58"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {"content": "\uff0c"}, "index": 0, "finish_reason": null}]}
+
+data: {"id": "cmpl-0", "object": "text_completion.chunk", "choices": [{"delta": {}, "index": 0, "finish_reason": "stop"}]}
+
+data: [DONE]
+

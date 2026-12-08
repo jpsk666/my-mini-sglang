@@ -15,9 +15,7 @@
   - ZMQ `ipc://` 承担**运行期的全部数据面消息**（请求、token、结果、TP 广播）。
 - 该设计来自**上游 mini-sglang**，不是本地引入；本地三个"注释"提交只做了大规模注释/docstring 改写。
 - 五条 ZMQ 地址在两种 tokenizer 模式下的 `bind/connect` 关系是**自洽的**：每条被启用的地址恰好只有一个 bind 方，没有双 bind 或无人 bind。
-- 但审计发现若干真实隐患，其中 **P0 是本地提交 `c733345` 把 `import multiprocessing as mp` 误改成裸表达式 `p`**，会让服务端一启动就 `NameError`。详见第 7 节。
 
----
 
 ## 1. 进程拓扑
 
@@ -40,7 +38,7 @@
                          ▼                  │
                  ┌──────────────────────────────────┐
                  │ tokenizer×N / detokenizer×1       │
-                 │ PULL  minisgl_4 / minisgl_1       │
+                 │ PULL  minisgl_4 / minisgl_1       │ 1是detokenizer
                  │ PUSH  minisgl_0, minisgl_3        │
                  └───────┬──────────────────▲────────┘
        UserMsg/Abort     │                  │ DetokenizeMsg
