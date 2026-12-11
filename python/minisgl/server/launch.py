@@ -44,7 +44,7 @@ def launch_server(run_shell: bool = False) -> None:  # 启动服务器的总入�
     server_args, run_shell = parse_args(sys.argv[1:], run_shell)  # 解析命令行参数，得到服务器参数与是否运行 shell
     logger = init_logger(__name__, "initializer")  # 初始化初始化器日志器
 
-    def start_subprocess() -> None:  # 内部函数：启动所有子进程并等待就绪
+    def start_subprocess() -> None:  
         import multiprocessing as mp  # 再次导入 mp（局部作用域内使用）
 
         from minisgl.tokenizer import tokenize_worker  # 导入 tokenizer 工作进程函数
